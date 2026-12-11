@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Todo List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .todo-container {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        #taskInput {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        #taskInput:focus {
+            border-color: #667eea;
+        }
+
+        #addButton {
+            padding: 12px 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        #addButton:hover {
+            background: #5366d6;
+        }
+
+        ul {
+            list-style: none;
+        }
+		li {
+			background: #f5f6fa;
+			padding: 10px 12px;
+			margin-bottom: 10px;
+			border-radius: 8px;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		li button:first-of-type {
+			margin-left: auto;
+			background: #28a745;
+		}
+
+		li button {
+			padding: 7px 12px;
+			border: none;
+			border-radius: 5px;
+			cursor: pointer;
+			color: white;
+			white-space: nowrap;
+		}
+
+		li button:last-of-type {
+			background: #dc3545;
+		}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="todo-container">
+        <h1>My Todo List</h1>
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Enter task">
+            <button id="addButton">Add Task</button>
+        </div>
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+		let input = document.getElementById("taskInput");
+		let button = document.getElementById("addButton");
+		let taskList = document.getElementById("taskList");
+
+		let editTask = null;
+
+		// Add Button Click
+		button.addEventListener("click", function() {
+
+			let task = input.value.trim();
+
+			if (task === "") {
+				alert("Please enter a task");
+				return;
+			}
+
+			// If Edit Mode
+			if (editTask !== null) {
+
+				editTask.firstChild.textContent = task;
+
+				editTask = null;
+
+				button.textContent = "Add Task";
+
+				input.value = "";
+
+				return;
+			}
+
+			// Create New List Item
+			let li = document.createElement("li");
+
+			li.append(document.createTextNode(task));
+
+			// Edit Button
+			let editButton = document.createElement("button");
+
+			editButton.textContent = "Edit";
+
+			editButton.addEventListener("click", function() {
+
+				input.value = li.firstChild.textContent;
+
+				editTask = li;
+
+				button.textContent = "Update Task";
+
+				input.focus();
+
+			});
+
+			// Delete Button
+			let deleteButton = document.createElement("button");
+
+			deleteButton.textContent = "Delete";
+
+			deleteButton.addEventListener("click", function() {
+
+				li.remove();
+
+				if (editTask === li) {
+					editTask = null;
+					button.textContent = "Add Task";
+					input.value = "";
+				}
+
+			});
+
+			li.append(" ");
+			li.appendChild(editButton);
+			li.append(" ");
+			li.appendChild(deleteButton);
+
+			taskList.appendChild(li);
+
+			input.value = "";
+
+		});
+	</script>
+</body>
+</html>
